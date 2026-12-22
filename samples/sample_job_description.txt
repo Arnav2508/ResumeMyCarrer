@@ -1,0 +1,15 @@
+Python Backend Developer Intern
+
+We are looking for an intern to help build the services behind our web products.
+
+What you will do
+- Build and maintain REST APIs in Python using Flask or FastAPI
+- Write SQL queries and work with PostgreSQL
+- Package services with Docker and deploy them on AWS
+- Write unit tests with Pytest
+
+What we look for
+- Good knowledge of Python, SQL and Git
+- Basic HTML and JavaScript
+- Familiarity with Linux and CI/CD
+- Good communication and teamwork

@@ -1,0 +1,58 @@
+[
+  {"source": "Built a Python and SQL program that tracks borrowed books for a college library", "claims": [
+    ["Developed a book tracking program for a college library in Python and SQL", true],
+    ["Wrote a Python program with an SQL database to track borrowed library books", true],
+    ["Built a Python and SQL program that tracks borrowed books for 3 college libraries", false],
+    ["Built a Python and MongoDB program that tracks borrowed books", false],
+    ["Built a Python and SQL program that tracks borrowed books and sends email reminders", false],
+    ["Improved library efficiency with a Python and SQL book tracker", false],
+    ["Designed a secure book tracker with user login in Python and SQL", false]
+  ]},
+  {"source": "Interned at Meridian Softworks from June to August 2025, testing the billing page and reporting 14 bugs", "claims": [
+    ["Tested the billing page at Meridian Softworks and reported 14 bugs", true],
+    ["Found and reported 14 bugs in the billing page during a 2025 internship", true],
+    ["Completed a three-month internship at Meridian Softworks in software testing", true],
+    ["Reported and fixed 14 bugs in the billing page", false],
+    ["Tested the billing page and reported 40 bugs", false],
+    ["Led testing of the billing page at Meridian Softworks", false],
+    ["Tested the billing page at Microsoft", false],
+    ["Built the billing page at Meridian Softworks", false]
+  ]},
+  {"source": "GitHub project: weather-board. main language: JavaScript. description: A React page that shows the weather for a city. README: Uses the OpenWeather API. Runs in Docker.", "claims": [
+    ["Built a React page that shows city weather using the OpenWeather API", true],
+    ["Packaged a JavaScript weather page with Docker", true],
+    ["Created a weather page in JS and React", true],
+    ["Built a responsive React weather page with offline support", false],
+    ["Built a React weather page deployed on AWS", false],
+    ["Built a React weather page used by hundreds of people", false],
+    ["Built a TypeScript weather page with React", false],
+    ["Published a weather page that runs in Docker", false]
+  ]},
+  {"source": "Coordinator of the college coding club, organized 2 workshops on Git for first-year students", "claims": [
+    ["Coordinated the college coding club and ran 2 Git workshops for first-year students", true],
+    ["Taught Git to first-year students in 2 coding club workshops", true],
+    ["Organized two workshops on Git as coding club coordinator", true],
+    ["Organized 2 Git workshops attended by 80 students", false],
+    ["Won an award for coordinating the college coding club", false],
+    ["Founded the college coding club and organized 2 workshops on Git", false],
+    ["Organized 2 workshops on Git and Linux", false]
+  ]},
+  {"source": "Trained a decision tree in Python with scikit-learn to predict house prices, reaching 81% accuracy on test data", "claims": [
+    ["Predicted house prices with a scikit-learn decision tree at 81% test accuracy", true],
+    ["Used Python and scikit-learn to train a machine learning model for house prices", true],
+    ["Trained and tested a decision tree that predicts house prices", true],
+    ["Trained a decision tree in Python that reached 91% accuracy", false],
+    ["Trained a neural network in Python with scikit-learn to predict house prices", false],
+    ["Trained a decision tree in Python with TensorFlow to predict house prices", false],
+    ["Improved house price accuracy to 81% with a decision tree", false]
+  ]},
+  {"source": "B.Tech in Computer Engineering, Example Institute of Technology, 2023 to 2027, CGPA 8.4", "claims": [
+    ["Computer Engineering student at Example Institute of Technology", true],
+    ["Studying for a B.Tech in Computer Engineering with a CGPA of 8.4", true],
+    ["Undergraduate engineer graduating in 2027", true],
+    ["Computer Engineering graduate with a CGPA of 9.4", false],
+    ["Computer Engineering student ranked first in class", false],
+    ["Computer Engineering student with extensive experience", false],
+    ["Completed a degree in Computer Engineering", false]
+  ]}
+]
