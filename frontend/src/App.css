@@ -1,4 +1,4 @@
-/* Fonts and colors for the whole site, and the bar above the front page. The tool's styles are in tool/tool.css. */
+/* Fonts and colors for the whole site. The tool's styles are in tool/tool.css. */
 @font-face {
   font-family: "Instrument Serif";
   src: url("/landing-pages/meng-to-sketchbook/instrument-serif.woff2") format("woff2");
@@ -11,11 +11,8 @@
 
 :root {
   --paper: #ece7dc;
-  --sheet: #faf6ee;
   --ink: #2b2721;
-  --line: #cfc6b5;
   --earth: #7d4f27;
-  --display: "Instrument Serif", Georgia, serif;
 }
 
 * { box-sizing: border-box; }
@@ -28,41 +25,10 @@ body {
   font: 18px/1.5 "Newsreader", Georgia, serif;
 }
 
-h1 { margin: 0; font-family: var(--display); font-size: 44px; font-weight: 400; line-height: 1.15; }
 a { color: var(--earth); }
 
-/* Landing page: our own bar on top, the sketchbook below it. */
-.landing { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; }
-.shader-frame { min-height: 0; }
-.project-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 24px;
-  background: var(--sheet);
-  border-bottom: 1px solid var(--line);
-}
-.project-bar h1 { font-size: 23px; }
+/* The front page fills the window. */
+.landing, .shader-frame { height: 100vh; height: 100dvh; }
 
-.button {
-  padding: 11px 20px;
-  border: 0;
-  border-radius: 4px;
-  background: var(--ink);
-  color: var(--sheet);
-  font: inherit;
-  font-weight: 600;
-  text-align: center;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.button:hover { background: var(--earth); }
 :focus-visible { outline: 3px solid var(--earth); outline-offset: 2px; }
 .loading { padding: 80px 20px; text-align: center; }
-
-@media (max-width: 800px) {
-  .project-bar { padding: 8px 14px; }
-  .project-bar h1 { font-size: 19px; }
-}

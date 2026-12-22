@@ -96,7 +96,7 @@ Single bullets get one more rule: "Helped improve X" may not become "Improved X"
 
 ## Demo script (3 minutes)
 
-1. Start both servers (see `README.md`), open http://localhost:5173 and click **Open the tool**
+1. Start both servers (see `README.md`), open http://localhost:5173 and click **Resume My Career**
 2. Upload `samples/sample_resume.docx`, type **your own** GitHub username, paste `samples/sample_job_description.txt`, click **Run Full Analysis**
 3. Show the dashboard, open **Career Gap**, point at the two scores, then click one project link to show the evidence is real
 4. Untick one hidden skill and say: "The user decides. If you can't explain it in an interview, leave it out."

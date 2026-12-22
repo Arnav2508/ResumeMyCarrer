@@ -10,8 +10,13 @@ export default function App() {
 
   useEffect(() => {
     const update = () => setScreen(window.location.hash);
+    const openTool = () => { window.location.hash = "tool"; }; // sent by the button inside the sketchbook page
     window.addEventListener("hashchange", update);
-    return () => window.removeEventListener("hashchange", update);
+    window.addEventListener("open-tool", openTool);
+    return () => {
+      window.removeEventListener("hashchange", update);
+      window.removeEventListener("open-tool", openTool);
+    };
   }, []);
 
   const showTool = screen === "#tool";
@@ -34,10 +39,6 @@ export default function App() {
 function Landing() {
   return (
     <div className="landing">
-      <header className="project-bar">
-        <h1>Tailor your resume to a job using only skills you can prove</h1>
-        <a className="button" href="#tool">Open the tool</a>
-      </header>
       <div className="shader-frame">
         <MengToSketchbookLandingPage
           headingFont="instrument-serif"
