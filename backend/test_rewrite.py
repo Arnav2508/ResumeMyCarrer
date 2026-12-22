@@ -11,9 +11,9 @@ from fastapi.testclient import TestClient
 
 import main
 import rewriter
-from checker import check_resume, find_left_out, find_problem
+from checker import check_resume, find_left_out, find_problem, tidy
 from exporter import Resume, to_docx, to_pdf
-from facts import build_facts, hide_personal, split_contact
+from facts import build_facts, describe, hide_personal, split_contact
 from reader import read_resume
 
 client = TestClient(main.app)
@@ -85,6 +85,11 @@ def test_facts_are_numbered(facts):
     assert [fact["id"] for fact in facts] == ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "G1", "E1"]
 
 
+def test_mirror_note_is_not_a_description():
+    texts = {"description": "Mirror of https://code.example.com/asha/chat", "README": "A chat server"}
+    assert describe({"name": "chat", "texts": texts}) == "GitHub project: chat. README: A chat server."
+
+
 # ---------- the checker ----------
 
 @pytest.mark.parametrize("text, source, reason", [
@@ -95,12 +100,32 @@ def test_facts_are_numbered(facts):
     ("Built a Python program for Infosys", "R5", "Infosys"),
     ("Led a Python program that tracks 200 books", "R5", "leadership"),
     ("Improved a Python program that tracks 200 books", "R5", "improvement"),
+    ("Student specializing in Python", "R5", "expertise"),
     ("Runs a chat server in Docker", "G1", ""),
     ("Runs a chat server in Kubernetes", "G1", "Kubernetes"),
 ])
 def test_checker_rules(facts, text, source, reason):
     problem = find_problem(text, [fact for fact in facts if fact["id"] == source])
     assert reason in problem and bool(problem) == bool(reason)
+
+
+@pytest.mark.parametrize("text, fixed", [
+    ('Built code from my "SQL" book', 'Built code from the "SQL" book'),
+    ("Built a responsive site built with HTML", "Built a responsive site with HTML"),
+    ("Created a site built using HTML", "Created a site using HTML"),
+    ("Built an app with MySQL", "Built an app with MySQL"),
+    ("Built a tool that checks apps built by students", "Built a tool that checks apps built by students"),
+])
+def test_wording_slips_are_fixed(text, fixed):
+    assert tidy(text) == fixed
+
+
+def test_fixed_wording_reaches_the_resume(facts):
+    answer = draft(entry("chat-app", ["G1"], [sourced("Built my chat server", "G1")]), summary=("Student with our Python app", ["R2"]))
+    resume, changes = check_resume(answer, facts, [])
+    assert resume["sections"][0]["entries"][0]["bullets"][0]["text"] == "Built the chat server"
+    assert resume["summary"] == "Student with the Python app"
+    assert changes == []
 
 
 def test_text_without_a_source_is_rejected():

@@ -94,7 +94,7 @@ Only in step 4, where Google Gemini words the resume. Finding skills and checkin
 It could make the same mistake twice, and it could not give a fixed reason. Rules can.
 
 **How good is the checker?**
-We wrote 44 sentences and marked them true or false before the test. It caught 20 of 27 false ones (74%) and wrongly flagged 3 of 17 true ones. The test is small and we wrote it ourselves, so it is only a first look. Run it with `study/measure_checker.py`.
+We wrote 44 sentences and marked them true or false before the test. It caught 20 of 27 false ones (74%) and wrongly flagged 3 of 17 true ones. The test is small and we wrote it ourselves, so it is only a first look. Later we added "specializing" to the list of big claims because it slipped through in a real run. The result on these 44 sentences stayed the same. Run it with `study/measure_checker.py`.
 
 **What does the checker miss?**
 Lies in ordinary words. If the source says "reported 14 bugs" and the AI writes "reported and fixed 14 bugs", our rules see no new skill, number or name. That is why the page tells the user to read every line.
@@ -133,4 +133,4 @@ No, and the page says so. We made them up to show the kinds of people the tool c
 About 15 students, three versions of each resume: original, AI only, and ours. We compare score, number of false sentences, and recruiter ratings without telling recruiters which is which. The steps are in `study/README.md`.
 
 **How do you know the code works?**
-We have 83 automatic tests. They use made-up AI answers, so they give the same result every time and need no key.
+We have 91 automatic tests. They use made-up AI answers, so they give the same result every time and need no key.

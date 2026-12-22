@@ -12,7 +12,7 @@ CLAIMS = {
     "leadership": r"led|lead|leads|leading|leader|headed|manag\w*|supervis\w*|oversaw|mentor\w*|coordinat\w*|organi[sz]ed",
     "improvement": r"improv\w*|increas\w*|boost\w*|enhanc\w*|reduc\w*|decreas\w*|optimi[sz]\w*|faster|accelerat\w*|streamlin\w*",
     "award": r"award\w*|won|winner|winning|prize|ranked|topper",
-    "expertise": r"expert\w*|advanced|senior|proficien\w*|extensive|seasoned|mastery|specialist|strong|proven",
+    "expertise": r"expert\w*|advanced|senior|proficien\w*|extensive|seasoned|mastery|speciali[sz]\w*|specialist|strong|proven",
     "scale": r"dozens?|hundreds?|thousands?|millions?|doubl\w+|tripl\w+|large-scale|enterprise|high-traffic|scalable",
     "certificate": r"certif\w*|licen[sc]ed",
     "work": r"clients?|customers?|compan(?:y|ies)|intern|interns|internships?|employ\w*|professional\w*|freelanc\w*",
@@ -28,6 +28,12 @@ def words_of(text):
 
 def numbers_of(text):
     return {match.replace(",", "").rstrip(".").lower() for match in NUMBER.findall(text)}
+
+
+def tidy(text):
+    """Fix two slips the AI often makes: "my" copied from a project page, and "Built a site built with"."""
+    text = re.sub(r"\b(?:my|our)\b", "the", text.strip())
+    return re.sub(r"^(Built|Created|Wrote)\b(.*?) (?:built|created|written) (with|using|in)\b", r"\1\2 \3", text)
 
 
 def find_problem(text, sources):
@@ -93,7 +99,7 @@ def check_resume(draft, facts, wanted_skills):
     by_id = {fact["id"]: fact for fact in facts}
     changes = []
 
-    summary = draft["summary"]["text"].strip()
+    summary = tidy(draft["summary"]["text"])
     problem = find_problem(summary, facts) if summary else ""  # it describes the person, so any fact counts
     if problem:
         changes.append({"text": summary, "reason": problem, "kept": ""})
@@ -140,7 +146,8 @@ def check_entry(entry, by_id, changes):
     checked = []
     for bullet in entry["bullets"]:
         cited = [allowed[source] for source in dict.fromkeys(bullet["sources"]) if source in allowed][:3]
-        checked.append((bullet["text"].strip(), cited, find_problem(bullet["text"], cited)))
+        text = tidy(bullet["text"])
+        checked.append((text, cited, find_problem(text, cited)))
     good_text = " ".join([heading, detail, *(text for text, _, problem in checked if not problem)])
 
     bullets = []

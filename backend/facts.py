@@ -13,6 +13,7 @@ MAX_PROJECT_CHARS = 1500
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 LINK = re.compile(r"(?:https?://|www\.)\S+|\b(?:linkedin|github)\.com/\S+", re.IGNORECASE)
 PHONE = re.compile(r"(?<![\w.])\+?\(?\d[\d ().-]{7,}\d(?!\w)")
+MIRROR = re.compile(r"\bmirror of\s+https?://\S+", re.IGNORECASE)  # says where a copy lives, not what it does
 YEARS = re.compile(r"(?:19|20)\d\d\s*-\s*(?:19|20)\d\d")
 SECTION_TITLE = re.compile(
     r"(?:[\w&]+ )?(?:education|experience|projects?|skills|summary|objective|profile|about me|achievements|activities|awards|internships?|languages|interests|certificat\w+):?",
@@ -99,5 +100,6 @@ def best_projects(projects, wanted):
 
 def describe(project):
     parts = [f"GitHub project: {project['name']}."]
-    parts += [f"{place}: {text}." for place, text in project["texts"].items() if text.strip()]
+    texts = {place: MIRROR.sub("", text).strip() for place, text in project["texts"].items()}
+    parts += [f"{place}: {text}." for place, text in texts.items() if text]
     return re.sub(r"\s+", " ", " ".join(parts))[:MAX_PROJECT_CHARS]
