@@ -1,6 +1,6 @@
 # ResumeYourCareer
 
-Tailors a resume to a job description using only real skills. It finds skills on GitHub that the resume forgot, lets an AI write the new resume, checks every sentence against its source, and saves Word or PDF.
+Tailors a resume to a job description using only real skills. It finds skills on GitHub that the resume forgot, scores the match, lets an AI write the new resume, checks every sentence against its source, and saves Word or PDF.
 
 ## Set up the AI key (once)
 
@@ -31,7 +31,7 @@ cd frontend
 npm.cmd run dev
 ```
 
-Open http://localhost:5173. Demo files are in `samples/`.
+Open http://localhost:5173. Demo files are in `samples/`. If the website does not start after an update, run `npm.cmd install` in `frontend` once.
 
 ## First time on another computer
 
@@ -71,6 +71,10 @@ Anyone with the link can use up your free AI limit. Vercel accepts uploads up to
 - `docs/EXPLAIN.md`: how it works, demo script, likely questions
 - `docs/Paper_Draft.docx`: IEEE-style paper. Red TO DO notes mark what is still missing
 - `study/README.md`: how to test the checker and run the student study
+
+## Tool page
+
+The nine tabs come from our other project, Resume Optimiser (AegisCV), in this site's colours. Saved versions stay in the visitor's browser.
 
 ## Front page
 

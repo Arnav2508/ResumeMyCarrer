@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* A small reset inside the tool only. :where() keeps it weaker than every Tailwind class. */
+@layer base {
+  :where(.tool) :where(h1, h2, h3, h4, h5, p, ul, hr, fieldset) { margin: 0; padding: 0; }
+  :where(.tool) :where(h1, h2, h3, h4, h5) { font: inherit; }
+  :where(.tool) :where(ul) { list-style: none; }
+  :where(.tool) :where(*, ::before, ::after) { border: 0 solid theme("colors.line"); }
+  :where(.tool) :where(button, input, textarea, select) { margin: 0; padding: 0; font: inherit; color: inherit; background: transparent; }
+  :where(.tool) :where(button, summary) { cursor: pointer; }
+  :where(.tool) :where(svg) { display: block; flex-shrink: 0; }
+  :where(.tool) :where(a) { color: theme("colors.gold"); }
+  .tool [hidden] { display: none; }
+  .tool input[type="checkbox"] { width: 18px; height: 18px; flex: none; accent-color: theme("colors.gold"); }
+}
+
+@layer components {
+  .glass-panel { background: theme("colors.sheet"); border: 1px solid theme("colors.line"); }
+  .glass-card { background: theme("colors.sheet"); border: 1px solid theme("colors.line"); transition: border-color 0.15s ease; }
+  .glass-card:hover { border-color: theme("colors.gold"); }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-sheet no-underline transition-colors duration-150 hover:bg-gold disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-sheet px-4 py-2 text-sm font-medium text-ink no-underline transition-colors duration-150 hover:border-gold hover:bg-gold/10 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .input-dark {
+    @apply w-full rounded-lg border border-[#948a79] bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-gold focus:ring-1 focus:ring-gold;
+  }
+}

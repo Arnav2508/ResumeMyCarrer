@@ -3,6 +3,8 @@
 /api/analyze  steps 1 to 3: read, collect, match
 /api/rewrite  steps 4 and 5: the AI writes, then our code checks every line
 /api/export   saves the checked resume as Word or PDF
+
+tool_api.py adds the other addresses that the tool page uses.
 """
 from pathlib import Path
 
@@ -16,16 +18,18 @@ from github_api import GitHubError, get_projects
 from matcher import compare, find_skills
 from reader import clean, read_resume
 from rewriter import AIError, write_draft
+from tool_api import MAX_FILE_BYTES, router
 
-MAX_FILE_BYTES = 5 * 1024 * 1024
 MAX_CHARS = 20_000  # about 7 full pages
 
 load_dotenv(Path(__file__).parent / ".env")  # keys stay in this private file
 app = FastAPI(title="ResumeYourCareer")
+app.include_router(router)  # the scores, bullets and PDF designs of the tool page
 
 
 def read_inputs(
     resume: UploadFile | None = File(None),
+    resume_text: str = Form(""),
     education: str = Form(""),
     experience: str = Form(""),
     own_projects: str = Form(""),
@@ -43,6 +47,8 @@ def read_inputs(
             resume_text = read_resume(resume.filename, data)
         except ValueError as error:
             raise HTTPException(400, str(error))
+    elif resume_text.strip():  # the tool page sends the text, with the user's own edits
+        resume_text = clean(resume_text)
     else:
         # No resume yet: the typed details take its place.
         parts = {"Education": education, "Experience": experience, "Projects": own_projects, "Achievements": achievements}

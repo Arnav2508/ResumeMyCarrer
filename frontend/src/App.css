@@ -1,4 +1,4 @@
-/* The tool uses the same paper, ink and fonts as the landing page. */
+/* Fonts and colors for the whole site, and the bar above the front page. The tool's styles are in tool/tool.css. */
 @font-face {
   font-family: "Instrument Serif";
   src: url("/landing-pages/meng-to-sketchbook/instrument-serif.woff2") format("woff2");
@@ -13,10 +13,8 @@
   --paper: #ece7dc;
   --sheet: #faf6ee;
   --ink: #2b2721;
-  --muted: #5f584d;
   --line: #cfc6b5;
   --earth: #7d4f27;
-  --earth-soft: #efe0cd;
   --display: "Instrument Serif", Georgia, serif;
 }
 
@@ -30,11 +28,8 @@ body {
   font: 18px/1.5 "Newsreader", Georgia, serif;
 }
 
-h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.15; }
-h1 { margin: 0; font-size: 44px; }
-h2 { margin: 32px 0 4px; font-size: 27px; }
+h1 { margin: 0; font-family: var(--display); font-size: 44px; font-weight: 400; line-height: 1.15; }
 a { color: var(--earth); }
-ul { margin: 0; padding: 0; list-style: none; }
 
 /* Landing page: our own bar on top, the sketchbook below it. */
 .landing { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; }
@@ -50,40 +45,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .project-bar h1 { font-size: 23px; }
 
-/* Tool */
-main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
-.tool-header { margin-bottom: 24px; }
-.tool-header h1 { margin-top: 12px; }
-.tool-header p { margin: 4px 0 0; color: var(--muted); }
-
-.columns { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 24px; align-items: start; }
-.card { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 24px; }
-.card > h2:first-of-type { margin-top: 24px; }
-
-form { display: grid; gap: 16px; }
-label { display: grid; gap: 6px; font-weight: 600; font-size: 16px; }
-input, textarea {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #948a79;
-  border-radius: 4px;
-  background: white;
-  color: var(--ink);
-  font: inherit;
-  font-weight: 400;
-}
-textarea { resize: vertical; }
-input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--earth); }
-
-.choice { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; border: 0; }
-.choice legend { padding: 0 0 6px; font-weight: 600; font-size: 16px; }
-.choice label, .hidden-skills label, .tick { display: flex; align-items: center; gap: 8px; }
-.choice label, .tick { font-weight: 400; }
-.tick { align-items: flex-start; }
-.tick input { margin-top: 3px; }
-.write { margin-top: 12px; }
-
-button, .button {
+.button {
   padding: 11px 20px;
   border: 0;
   border-radius: 4px;
@@ -96,49 +58,11 @@ button, .button {
   white-space: nowrap;
   cursor: pointer;
 }
-button:hover, .button:hover { background: var(--earth); }
-button:disabled { opacity: 0.6; cursor: wait; }
+.button:hover { background: var(--earth); }
 :focus-visible { outline: 3px solid var(--earth); outline-offset: 2px; }
-
-.note { margin: 0; color: var(--muted); font-size: 16px; }
-.empty { margin: 0; padding: 80px 0; text-align: center; color: var(--muted); }
-.message { margin: 12px 0; padding: 12px; border-radius: 4px; }
-.message:first-child { margin-top: 0; }
-.error { background: #f8dfd8; color: #7c1f12; }
-.warning { background: #f7e8c1; color: #5c4100; }
-
-.scores { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 8px; }
-.score { display: grid; align-content: space-between; padding: 16px; border: 1px solid var(--line); border-radius: 4px; font-size: 16px; }
-.score b { font-family: var(--display); font-weight: 400; font-size: 52px; line-height: 1.15; }
-.score.highlight { background: var(--earth-soft); border-color: var(--earth); }
-
-.hidden-skills li { display: grid; padding: 10px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-.hidden-skills span { padding-left: 26px; font-size: 16px; color: var(--muted); }
-
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.tags li { padding: 2px 10px; border-radius: 4px; font-size: 16px; }
-.have { background: var(--earth-soft); color: #5a3512; }
-.missing { background: #e4ded1; color: #4d473d; }
-
-/* The finished resume */
-.new-resume { margin-top: 32px; padding-top: 1px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
-.downloads { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
-.paper { padding: 28px; background: white; border: 1px solid var(--line); font: 15px/1.5 Arial, sans-serif; }
-.paper h3 { margin: 0; font: 700 24px/1.2 Arial, sans-serif; }
-.paper h4 { margin: 18px 0 4px; font-size: 16px; }
-.paper h5 { margin: 10px 0 2px; font-size: 15px; }
-.paper p { margin: 0; }
-.paper ul { padding-left: 20px; list-style: disc; }
-.paper details { color: var(--muted); font-size: 13px; }
-.paper summary { width: fit-content; cursor: pointer; }
-
-.changes li { display: grid; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.changes span { color: var(--muted); font-size: 16px; }
+.loading { padding: 80px 20px; text-align: center; }
 
 @media (max-width: 800px) {
-  .columns { grid-template-columns: minmax(0, 1fr); }
-  .card { padding: 18px; }
-  .paper { padding: 18px; }
   .project-bar { padding: 8px 14px; }
   .project-bar h1 { font-size: 19px; }
 }

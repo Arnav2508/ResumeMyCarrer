@@ -1,0 +1,113 @@
+{
+  "resume": {
+    "full_name": "Arjun Mehta",
+    "headline": "Full-Stack Software Engineer | React, Python & Cloud APIs",
+    "email": "arjun.mehta@example.com",
+    "phone": "+91 90000 00000",
+    "location": "Bengaluru, India",
+    "linkedin": "",
+    "github": "",
+    "summary": "Full-stack software engineer with 2+ years of experience building web applications using React, TypeScript, Python, and PostgreSQL. Comfortable working across frontend interfaces, backend REST APIs, and cloud deployments.",
+    "skills": [
+      "Python",
+      "FastAPI",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "REST APIs",
+      "Git",
+      "Docker",
+      "SQL",
+      "Node.js",
+      "Redis"
+    ],
+    "experience": [
+      {
+        "id": "exp-1",
+        "role": "Software Engineer",
+        "company": "NovaStack Technologies",
+        "location": "Bengaluru, India",
+        "dates": "Jul 2024 – Present",
+        "bullets": [
+          "Worked on building the customer analytics dashboard using React and TypeScript for enterprise clients.",
+          "Responsible for creating REST APIs in FastAPI and connecting them to PostgreSQL databases.",
+          "Helped improve page loading speed by optimizing some database queries and adding Redis caching.",
+          "Fixed bugs reported by QA team and participated in weekly sprint planning meetings.",
+          "Wrote unit tests for backend endpoints to make sure releases worked properly."
+        ]
+      },
+      {
+        "id": "exp-2",
+        "role": "Software Engineering Intern",
+        "company": "FinPulse Labs",
+        "location": "Pune, India",
+        "dates": "Jan 2024 – Jun 2024",
+        "bullets": [
+          "Assisted senior engineers in developing an internal invoice tracking web app using React and Node.js.",
+          "Made API integrations with third-party webhook endpoints for payment status updates.",
+          "Used Docker locally to run microservices and collaborated with the team using Git and GitHub.",
+          "Documented API endpoints in Swagger so frontend developers could use them easily."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "id": "proj-1",
+        "name": "QuickBrief — Document Q&A Assistant",
+        "tech_stack": "Python, FastAPI, React, PostgreSQL",
+        "dates": "2024",
+        "bullets": [
+          "Built a web app that lets users upload PDF files and ask questions about the text.",
+          "Used Python libraries to extract text from PDFs and display search results in a React UI."
+        ]
+      },
+      {
+        "id": "proj-2",
+        "name": "DevTrack — Sprint & Issue Manager",
+        "tech_stack": "React, TypeScript, Tailwind CSS, Node.js, PostgreSQL",
+        "dates": "2023",
+        "bullets": [
+          "Created a Kanban board application with drag-and-drop issue tracking and user login.",
+          "Deployed the frontend and backend to cloud hosting and shared it with classmates for project work."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-1",
+        "degree": "B.Tech in Computer Science and Engineering",
+        "institution": "Example Institute of Technology",
+        "dates": "2020 – 2024",
+        "details": "CGPA: 8.6 / 10 | Relevant Coursework: Data Structures, DBMS, Operating Systems, Computer Networks"
+      }
+    ],
+    "certifications": [
+      "AWS Certified Cloud Practitioner",
+      "Meta Front-End Developer Certificate (Coursera)"
+    ]
+  },
+  "jobs": [
+    {
+      "id": "job-fullstack-ai",
+      "label": "Full-Stack AI Engineer",
+      "company": "Meridian Cloud Systems",
+      "jd_text": "Job Title: Full-Stack AI Engineer (React + Python)\nCompany: Meridian Cloud Systems\nLocation: Bengaluru / Hybrid\nExperience: 2–4 years\n\nAbout the Role:\nWe are looking for a Full-Stack Engineer who thrives at the intersection of modern React web interfaces, high-throughput Python backend services, and applied AI workflows. You will design, build, and scale customer-facing analytics and intelligent automation features used by thousands of teams.\n\nKey Responsibilities:\n- Architect and ship responsive, accessible frontend applications using React, TypeScript, and Tailwind CSS.\n- Design, build, and optimize scalable RESTful APIs and microservices using Python and FastAPI.\n- Collaborate with product and design teams to turn complex workflows into intuitive SaaS experiences.\n- Optimize PostgreSQL schemas, queries, and Redis caching layers to maintain low API latency.\n- Write clean, maintainable code backed by automated unit tests, integration tests, and CI/CD pipelines.\n- Integrate LLM APIs (such as Google Gemini or OpenAI), structured outputs, and RAG pipelines into production features.\n\nRequired Qualifications & Skills:\n- 2+ years of hands-on experience with React, TypeScript, and modern CSS/Tailwind CSS.\n- Strong proficiency in Python, FastAPI, and REST API design.\n- Solid experience with PostgreSQL, SQL query optimization, and Redis caching.\n- Familiarity with Docker, Git, automated testing (Pytest / Jest), and CI/CD workflows (GitHub Actions).\n- Strong problem-solving, debugging, and cross-functional communication skills.\n- Bachelor's degree in Computer Science, Software Engineering, or equivalent practical experience.\n\nPreferred Qualifications:\n- Experience with Kubernetes, AWS or GCP cloud infrastructure, and observability tools (Prometheus/Grafana).\n- Hands-on experience with Generative AI, LLM prompt engineering, vector databases (pgvector/Pinecone), or NLP libraries.\n- Track record of improving system performance, reliability, or developer velocity in Agile environments.\n"
+    },
+    {
+      "id": "job-backend-python",
+      "label": "Backend Python Engineer",
+      "company": "VoltPay Infrastructure",
+      "jd_text": "Job Title: Backend Python Engineer\nCompany: VoltPay Infrastructure\nExperience: 2–3 years\n\nKey Responsibilities:\n- Design and maintain high-throughput REST APIs and microservices using Python, FastAPI, and PostgreSQL.\n- Optimize SQL queries, indexing strategies, and Redis caching layers for low latency.\n- Containerize services with Docker, maintain CI/CD pipelines via GitHub Actions, and write automated unit/integration tests with Pytest.\n- Document APIs using OpenAPI / Swagger and collaborate closely with frontend and DevOps engineers.\n\nRequired Qualifications & Skills:\n- 2+ years with Python, FastAPI, REST APIs, PostgreSQL, SQL, and Redis.\n- Experience with Docker, Git, Unit Testing, Integration Testing, and Agile workflows.\n- Bachelor's degree in Computer Science or related field.\n\nPreferred Qualifications:\n- Experience with AWS, Kubernetes, Prometheus, Grafana, and Observability best practices.\n"
+    },
+    {
+      "id": "job-frontend-react",
+      "label": "Frontend Engineer (React / TS)",
+      "company": "PixelForge Studio",
+      "jd_text": "Job Title: Frontend Engineer (React / TypeScript)\nCompany: PixelForge Studio\nExperience: 1–3 years\n\nKey Responsibilities:\n- Build responsive, accessible web applications using React, TypeScript, Tailwind CSS, HTML5, and CSS3.\n- Integrate cleanly with REST APIs and collaborate with designers to ship polished SaaS dashboards.\n- Maintain component quality using Git, automated tests (Jest / Playwright), and modern Vite build workflows.\n\nRequired Qualifications & Skills:\n- Hands-on experience with React, TypeScript, JavaScript, Tailwind CSS, HTML, CSS, and REST APIs.\n- Familiarity with Responsive Design, Accessibility, Git, and Agile sprint delivery.\n\nPreferred Qualifications:\n- Experience with Next.js, Redux, Framer Motion, and CI/CD pipelines.\n"
+    }
+  ]
+}

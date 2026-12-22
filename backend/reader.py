@@ -24,7 +24,15 @@ def read_resume(filename, data):
 
 
 def read_pdf(data):
-    return "\n".join(page.extract_text() or "" for page in PdfReader(BytesIO(data)).pages)
+    pages = PdfReader(BytesIO(data)).pages
+    # Some PDFs store the bullet sign as character 127, which clean() would remove.
+    text = "\n".join(page.extract_text() or "" for page in pages).replace("\x7f", "•")
+    # A name in large letters gets glued to the line below it. The slower "layout" mode shows where it ends.
+    try:
+        first_line = pages[0].extract_text(extraction_mode="layout").strip().splitlines()[0].strip()
+    except Exception:
+        return text
+    return f"{first_line}\n{text[len(first_line):]}" if text.startswith(first_line) else text
 
 
 def read_docx(data):
