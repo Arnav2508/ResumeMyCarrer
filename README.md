@@ -56,6 +56,15 @@ cd backend
 
 GitHub allows 60 requests an hour without a token. One new username uses up to 11, so about 5 people an hour. For more, create a GitHub token with no extra permissions, put it after `GITHUB_TOKEN=` in `backend/.env`, and restart the backend.
 
+## Put it online (Vercel)
+
+`vercel.json` tells Vercel to host both the website and the Python backend. Import the repository and keep the Root Directory at the top level. `.env` is not on GitHub, so add these under Settings > Environment Variables, then redeploy:
+
+- `GEMINI_API_KEY`: needed to write the resume
+- `GITHUB_TOKEN`: strongly advised, because Vercel's servers share GitHub's limit with other sites
+
+Anyone with the link can use up your free AI limit. Vercel accepts uploads up to about 4.5 MB.
+
 ## Documents
 
 - `docs/Literature_Review.docx`: literature review
